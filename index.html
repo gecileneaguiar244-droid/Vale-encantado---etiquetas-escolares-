@@ -1,1 +1,166 @@
 
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Papelaria Vale Encantado</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #fff0f6;
+  color: #713c59;
+  padding: 15px;
+}
+header {
+  text-align: center;
+  background: #f7c4dc;
+  padding: 20px;
+  border-radius: 15px;
+}
+main {
+  background: white;
+  padding: 18px;
+  border-radius: 15px;
+  max-width: 500px;
+  margin: 20px auto;
+}
+label { display:block; margin-top:12px; font-weight:bold; }
+input, select {
+  width:100%;
+  padding:12px;
+  margin-top:5px;
+  border:1px solid #dda8c3;
+  border-radius:8px;
+  box-sizing:border-box;
+}
+button {
+  width:100%;
+  padding:14px;
+  margin-top:15px;
+  border:0;
+  border-radius:9px;
+  background:#c34e8b;
+  color:white;
+  font-weight:bold;
+  font-size:16px;
+}
+#folha {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:8px;
+}
+.etiqueta {
+  border:2px solid var(--cor);
+  border-radius:10px;
+  background:white;
+  padding:8px;
+  min-height:90px;
+  text-align:center;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  overflow-wrap:anywhere;
+}
+.etiqueta strong { color:var(--cor); }
+.etiqueta small { margin-top:4px; }
+@media print {
+  body { background:white; padding:0; }
+  header, main, .rodape { display:none; }
+  #folha { gap:5mm; }
+  @page { size:A4; margin:10mm; }
+}
+</style>
+</head>
+<body>
+<header>
+<h1>🌸 Papelaria Vale Encantado 🌸</h1>
+<p>Etiquetas escolares personalizadas</p>
+</header>
+
+<main>
+<h2>Monte suas etiquetas</h2>
+
+<label>Nome da criança</label>
+<input id="nome" placeholder="Nome completo">
+
+<label>Escola</label>
+<input id="escola" placeholder="Nome da escola">
+
+<label>Turma</label>
+<input id="turma" placeholder="Ex: 5º ano C">
+
+<label>Matéria</label>
+<input id="materia" placeholder="Matéria">
+
+<label>Cor</label>
+<select id="cor">
+<option value="#e85b9b">Rosa</option>
+<option value="#479bd5">Azul</option>
+<option value="#9b70cf">Lilás</option>
+<option value="#55a879">Verde</option>
+<option value="#e6a33c">Amarelo</option>
+</select>
+
+<label>Personagem</label>
+<select id="personagem">
+<option>🦄 Unicórnio</option>
+<option>🧸 Ursinho</option>
+<option>🦋 Borboleta</option>
+<option>🐼 Panda</option>
+<option>🚀 Foguete</option>
+<option>🐱 Gatinho</option>
+<option>🌈 Arco-íris</option>
+</select>
+
+<button onclick="gerar()">GERAR ETIQUETAS</button>
+<button onclick="window.print()">IMPRIMIR EM A4</button>
+</main>
+
+<section id="folha"></section>
+<p class="rodape">Feito com carinho 💗</p>
+
+<script>
+function gerar() {
+const nome = document.getElementById("nome").value.trim();
+if (!nome) {
+alert("Digite o nome da criança!");
+return;
+}
+const escola = document.getElementById("escola").value;
+const turma = document.getElementById("turma").value;
+const materia = document.getElementById("materia").value;
+const cor = document.getElementById("cor").value;
+const personagem = document.getElementById("personagem").value;
+const folha = document.getElementById("folha");
+folha.innerHTML = "";
+
+for (let i=0; i<12; i++) {
+const etiqueta = document.createElement("div");
+etiqueta.className = "etiqueta";
+etiqueta.style.setProperty("--cor",cor);
+
+const figura = document.createElement("strong");
+figura.textContent = personagem;
+
+const nomeEl = document.createElement("strong");
+nomeEl.textContent = nome;
+
+const detalhes = document.createElement("small");
+detalhes.textContent = "Escola: " + escola;
+
+const serie = document.createElement("small");
+serie.textContent = "Turma: " + turma;
+
+const materiaEl = document.createElement("small");
+materiaEl.textContent = "Matéria: " + materia;
+
+etiqueta.append(figura,nomeEl,detalhes,serie,materiaEl);
+folha.appendChild(etiqueta);
+}
+folha.scrollIntoView({behavior:"smooth"});
+}
+</script>
+</body>
+</html>
+
