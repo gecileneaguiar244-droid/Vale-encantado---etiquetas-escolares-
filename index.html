@@ -1,4 +1,7 @@
 
+
+
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -6,6 +9,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Papelaria Vale Encantado</title>
 <style>
+* { box-sizing: border-box; }
 body {
   font-family: Arial, sans-serif;
   background: #fff0f6;
@@ -25,75 +29,106 @@ main {
   max-width: 500px;
   margin: 20px auto;
 }
-label { display:block; margin-top:12px; font-weight:bold; }
+label {
+  display: block;
+  margin-top: 13px;
+  font-weight: bold;
+}
 input, select {
-  width:100%;
-  padding:12px;
-  margin-top:5px;
-  border:1px solid #dda8c3;
-  border-radius:8px;
-  box-sizing:border-box;
+  width: 100%;
+  padding: 12px;
+  margin-top: 5px;
+  border: 1px solid #dda8c3;
+  border-radius: 8px;
+  font-size: 15px;
 }
 button {
-  width:100%;
-  padding:14px;
-  margin-top:15px;
-  border:0;
-  border-radius:9px;
-  background:#c34e8b;
-  color:white;
-  font-weight:bold;
-  font-size:16px;
+  width: 100%;
+  padding: 14px;
+  margin-top: 15px;
+  border: 0;
+  border-radius: 9px;
+  background: #c34e8b;
+  color: white;
+  font-weight: bold;
+  font-size: 16px;
 }
 #folha {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:8px;
+  display: grid;
+  gap: 0.3cm;
+  width: max-content;
+  margin: 20px auto;
 }
 .etiqueta {
-  border:2px solid var(--cor);
-  border-radius:10px;
-  background:white;
-  padding:8px;
-  min-height:90px;
-  text-align:center;
-  display:flex;
-  flex-direction:column;
-  justify-content:center;
-  overflow-wrap:anywhere;
+  border: 1.5px solid var(--cor);
+  border-radius: 6px;
+  background: white;
+  padding: 3px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  overflow-wrap: anywhere;
 }
-.etiqueta strong { color:var(--cor); }
-.etiqueta small { margin-top:4px; }
+.etiqueta strong {
+  color: var(--cor);
+  font-size: 10px;
+}
+.etiqueta small {
+  font-size: 6px;
+  margin-top: 2px;
+}
+#aviso {
+  text-align: center;
+  font-size: 13px;
+}
 @media print {
-  body { background:white; padding:0; }
-  header, main, .rodape { display:none; }
-  #folha { gap:5mm; }
-  @page { size:A4; margin:10mm; }
+  body { background: white; padding: 0; margin: 0; }
+  header, main, #aviso { display: none !important; }
+  #folha { margin: 0; }
+  @page { size: A4; margin: 1cm; }
 }
 </style>
 </head>
 <body>
+
 <header>
 <h1>🌸 Papelaria Vale Encantado 🌸</h1>
 <p>Etiquetas escolares personalizadas</p>
 </header>
 
 <main>
-<h2>Monte suas etiquetas</h2>
+<h2>Personalize suas etiquetas</h2>
 
 <label>Nome da criança</label>
 <input id="nome" placeholder="Nome completo">
 
-<label>Escola</label>
+<label>Nome da escola</label>
 <input id="escola" placeholder="Nome da escola">
 
 <label>Turma</label>
 <input id="turma" placeholder="Ex: 5º ano C">
 
-<label>Matéria</label>
-<input id="materia" placeholder="Matéria">
+<label>Escolha o tamanho</label>
+<select id="tamanho" onchange="atualizarMedidas()">
+<option value="5,1.5">Lápis redondo - 5 x 1,5 cm</option>
+<option value="6,1.5">Lápis e caneta - 6 x 1,5 cm</option>
+<option value="4,2">Pequena - 4 x 2 cm</option>
+<option value="6,3">Média - 6 x 3 cm</option>
+<option value="8,4">Grande - 8 x 4 cm</option>
+<option value="9,5">Caderno - 9 x 5 cm</option>
+<option value="personalizada">Personalizada</option>
+</select>
 
-<label>Cor</label>
+<label>Largura em centímetros</label>
+<input type="number" id="largura" value="5" min="1" max="19" step="0.1">
+
+<label>Altura em centímetros</label>
+<input type="number" id="altura" value="1.5" min="0.5" max="27.7" step="0.1">
+
+<label>Cor da etiqueta</label>
 <select id="cor">
 <option value="#e85b9b">Rosa</option>
 <option value="#479bd5">Azul</option>
@@ -114,53 +149,91 @@ button {
 </select>
 
 <button onclick="gerar()">GERAR ETIQUETAS</button>
-<button onclick="window.print()">IMPRIMIR EM A4</button>
+<button onclick="window.print()">IMPRIMIR FOLHA A4</button>
 </main>
 
+<p id="aviso"></p>
 <section id="folha"></section>
-<p class="rodape">Feito com carinho 💗</p>
 
 <script>
+function atualizarMedidas() {
+  const valor = document.getElementById("tamanho").value;
+  if (valor === "personalizada") return;
+
+  const medidas = valor.split(",");
+  document.getElementById("largura").value = medidas[0];
+  document.getElementById("altura").value = medidas[1];
+}
+
 function gerar() {
-const nome = document.getElementById("nome").value.trim();
-if (!nome) {
-alert("Digite o nome da criança!");
-return;
-}
-const escola = document.getElementById("escola").value;
-const turma = document.getElementById("turma").value;
-const materia = document.getElementById("materia").value;
-const cor = document.getElementById("cor").value;
-const personagem = document.getElementById("personagem").value;
-const folha = document.getElementById("folha");
-folha.innerHTML = "";
+  const nome = document.getElementById("nome").value.trim();
+  const escola = document.getElementById("escola").value.trim();
+  const turma = document.getElementById("turma").value.trim();
+  const cor = document.getElementById("cor").value;
+  const personagem = document.getElementById("personagem").value;
 
-for (let i=0; i<12; i++) {
-const etiqueta = document.createElement("div");
-etiqueta.className = "etiqueta";
-etiqueta.style.setProperty("--cor",cor);
+  const largura = Number(document.getElementById("largura").value);
+  const altura = Number(document.getElementById("altura").value);
 
-const figura = document.createElement("strong");
-figura.textContent = personagem;
+  if (!nome) {
+    alert("Digite o nome da criança!");
+    return;
+  }
 
-const nomeEl = document.createElement("strong");
-nomeEl.textContent = nome;
+  if (!Number.isFinite(largura) || !Number.isFinite(altura) ||
+      largura <= 0 || altura <= 0 || largura > 19 || altura > 27.7) {
+    alert("Confira as medidas. Use largura até 19 cm e altura até 27,7 cm.");
+    return;
+  }
 
-const detalhes = document.createElement("small");
-detalhes.textContent = "Escola: " + escola;
+  const larguraFolha = 19;
+  const alturaFolha = 27.7;
+  const espaco = 0.3;
 
-const serie = document.createElement("small");
-serie.textContent = "Turma: " + turma;
+  const colunas = Math.floor((larguraFolha + espaco) / (largura + espaco));
+  const linhas = Math.floor((alturaFolha + espaco) / (altura + espaco));
 
-const materiaEl = document.createElement("small");
-materiaEl.textContent = "Matéria: " + materia;
+  if (colunas < 1 || linhas < 1) {
+    alert("Esse tamanho não cabe na folha A4.");
+    return;
+  }
 
-etiqueta.append(figura,nomeEl,detalhes,serie,materiaEl);
-folha.appendChild(etiqueta);
-}
-folha.scrollIntoView({behavior:"smooth"});
+  const quantidade = colunas * linhas;
+  const folha = document.getElementById("folha");
+  folha.innerHTML = "";
+
+  folha.style.gridTemplateColumns =
+    `repeat(${colunas}, ${largura}cm)`;
+
+  for (let i = 0; i < quantidade; i++) {
+    const etiqueta = document.createElement("div");
+    etiqueta.className = "etiqueta";
+    etiqueta.style.width = largura + "cm";
+    etiqueta.style.height = altura + "cm";
+    etiqueta.style.setProperty("--cor", cor);
+
+    const figura = document.createElement("strong");
+    figura.textContent = personagem;
+
+    const nomeEl = document.createElement("strong");
+    nomeEl.textContent = nome;
+
+    const escolaEl = document.createElement("small");
+    escolaEl.textContent = escola;
+
+    const turmaEl = document.createElement("small");
+    turmaEl.textContent = turma ? "Turma: " + turma : "";
+
+    etiqueta.append(figura, nomeEl, escolaEl, turmaEl);
+    folha.appendChild(etiqueta);
+  }
+
+  document.getElementById("aviso").textContent =
+    quantidade + " etiquetas de " + largura + " x " +
+    altura + " cm na folha A4.";
+
+  folha.scrollIntoView({behavior:"smooth"});
 }
 </script>
 </body>
 </html>
-
